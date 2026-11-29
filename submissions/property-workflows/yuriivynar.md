@@ -38,10 +38,10 @@
 - Зелений smoke на деплой staging: https://github.com/yuriivynar/property-workflows/actions/runs/45981607536 — job `deploy`, гілка `staging`, коміт `4d13688`, health `"appEnv":"staging"`, `"supabaseRef":"ukbnybazjlbicejpfjvz"`, `"db":"ok"`
 - Smoke на деплой одного PR-preview: https://github.com/yuriivynar/property-workflows/actions/runs/45812469394 — preview гілки `task/ui-v3-should` (PR #131), `"appEnv":null`, `"supabaseRef":"ukbnybazjlbicejpfjvz"` (база staging, не прод)
 - Доступ PM до staging: спільне посилання Vercel (Share) на деплой staging — посилання з токеном лише особистим повідомленням, у файлах — адреса без «?…»; https://github.com/yuriivynar/property-workflows/blob/4d13688a7338e6d0a24573460b9ed5ba0129a177/docs/runbook.md#де-що (рядок «Доступ PM до staging»)
-- Реліз `v1.0.0`: очікує приймання PM (#130): тег v1.0.0 ставиться лише після підпису — https://github.com/yuriivynar/property-workflows/issues/130
+- Реліз `v1.0.0`: https://github.com/yuriivynar/property-workflows/releases/tag/v1.0.0 — тег на `4d13688a7338e6d0a24573460b9ed5ba0129a177`, нотатки згенеровано за категоріями `.github/release.yml`
 - Нотатки за категоріями: https://github.com/yuriivynar/property-workflows/blob/4d13688a7338e6d0a24573460b9ed5ba0129a177/.github/release.yml
-- Прод на тегу: очікує приймання PM (#130): тег v1.0.0 ставиться лише після підпису — https://github.com/yuriivynar/property-workflows/issues/130
-- Приймання PM перед тегом: очікується: запит 26.11.2026, https://github.com/yuriivynar/property-workflows/issues/130
+- Прод на тегу: `git rev-list -n 1 v1.0.0` = `4d13688a7338e6d0a24573460b9ed5ba0129a177` = `sha` у https://property-workflows-eta.vercel.app/api/health (29.11.2026: `"env":"production"`, `"db":"ok"`)
+- Приймання PM перед тегом: https://github.com/yuriivynar/property-workflows/issues/130#issuecomment-7240533233 — 28.11.2026 PM прийняв кандидат `4d13688` на staging **без прогону сценарію** (PM передав завдання із запізненням, 28.11 — останній день перевірки). Отже, приймання формальне: UAT від PM немає. На кандидаті є лише автоматичні перевірки: CI і smoke staging та проду.
 
 ### Сигнали (трек B)
 
@@ -93,3 +93,14 @@
 ### PM
 
 —
+
+## Після рев'ю (29.11.2026)
+
+1. **Тег і реліз** — зроблено. https://github.com/yuriivynar/property-workflows/releases/tag/v1.0.0, SHA тегу = SHA у `/api/health` проду; приймання PM — у рядку вище, разом із застереженням, що сценарій PM не проганяв.
+2. **Заморозити кандидата** — урок прийнято. Кандидат змінювався кілька разів, востаннє 27.11 (`4d13688`, yuriivynar/property-workflows#135). Від того дня й до тегу в `main` нічого не зливалось. Після тегу `main` заморожено до перевірки курсу: поради нижче зроблю після неї.
+3. **MCP Vercel на проєкт** — ще не зроблено: потрібен вхід власника (`vercel mcp --project`, OAuth). Перевірку `list_deployments` запишу в шапку наступної стенограми.
+- Дрібні поради — заплановано після перевірки курсу, щоб не рухати тег:
+  - `mcp__vercel__filter_project_envs` перенести з `ask` у `deny`;
+  - секрет обходу надсилати лише на хости `property-workflows-*-yvynar-8355.vercel.app`;
+  - окремий ключ моделі для Preview і запис у runbook, які ключі спільні та чому;
+  - видалити preview-деплої, зібрані до 23.11.
