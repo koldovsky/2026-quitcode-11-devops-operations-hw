@@ -38,10 +38,10 @@
 - Зелений smoke на деплой staging: https://github.com/OleksandrMartynov/property-workflows/actions/runs/44916198210 — у журналі `"appEnv":"staging"`, `"supabaseRef":"otguzuprwoeerntjdgzu"`
 - Smoke на деплой одного PR-preview: https://github.com/OleksandrMartynov/property-workflows/actions/runs/44930339621 (PR #124) — `"supabaseRef":"otguzuprwoeerntjdgzu"`, `"appEnv":null`
 - Доступ PM до staging: спільне посилання Vercel (Share), захист Standard Protection лишається; runbook — https://github.com/OleksandrMartynov/property-workflows/blob/64077c669c3b1f8b043c6fa4cf9664bc2013a28e/docs/runbook.md#де-що
-- Реліз `v1.0.0`: очікує приймання PM — допишу в цей PR після тегу
+- Реліз `v1.0.0`: https://github.com/OleksandrMartynov/property-workflows/releases/tag/v1.0.0 — тег на `4db1f5fd4eef38a4b86fe85f9d15512a7e456f03` (2026-11-29); виправлення того ж дня — https://github.com/OleksandrMartynov/property-workflows/releases/tag/v1.0.1 (`808569f7215d494bcee931ce64f02e8f51a8f8a2`). _Оновлено 2026-11-29; на момент здачі: «очікує приймання PM»._
 - Нотатки за категоріями: https://github.com/OleksandrMartynov/property-workflows/blob/64077c669c3b1f8b043c6fa4cf9664bc2013a28e/.github/release.yml
-- Прод на тегу: очікує приймання PM
-- Приймання PM перед тегом: приймання PM не отримано на момент відкриття здачі: запит реліз-кандидата на staging надіслано 2026-11-23 (повідомлення PM); оновлю цей рядок після відповіді
+- Прод на тегу: `/api/health` проду віддає `808569f7215d494bcee931ce64f02e8f51a8f8a2` = тег `v1.0.1` (перевірено 2026-11-29); до виправлень — `4db1f5fd4eef38a4b86fe85f9d15512a7e456f03` = `v1.0.0`. _Оновлено 2026-11-29._
+- Приймання PM перед тегом: PM відповів 2026-11-28 — https://github.com/OleksandrMartynov/property-workflows/pull/123#issuecomment-7240533928 (реліз-кандидат прийнято без власного прогону сценарію на staging). _Оновлено 2026-11-29; запит надіслано 2026-11-23._
 
 ### Сигнали (трек B)
 
@@ -63,11 +63,11 @@
 - Профіль «лише пропонує»: https://github.com/OleksandrMartynov/property-workflows/blob/64077c669c3b1f8b043c6fa4cf9664bc2013a28e/.claude/settings.incident.json (запуск `claude --settings .claude/settings.incident.json --permission-mode plan`) і щоденний https://github.com/OleksandrMartynov/property-workflows/blob/64077c669c3b1f8b043c6fa4cf9664bc2013a28e/.claude/settings.json — інструменти запису MCP Vercel і Supabase заборонені поіменно
 - MCP-конфіг: https://github.com/OleksandrMartynov/property-workflows/blob/64077c669c3b1f8b043c6fa4cf9664bc2013a28e/.mcp.json — Vercel (OAuth, без токенів) і Supabase з read_only=true; у розборі викликався лише Vercel
 - Стенограма розбору: https://github.com/OleksandrMartynov/property-workflows/blob/64077c669c3b1f8b043c6fa4cf9664bc2013a28e/docs/incidents/2026-11-19-staging-bad-supabase-url-rca.md — дослівно, із заголовком: дата, модель, профіль, що агент міг і чого не міг
-- Виправлення людиною, не агентом: людина прибрала перевизначення у Vercel і зробила Redeploy (09:58:44–09:59:46 UTC); зелений smoke https://github.com/OleksandrMartynov/property-workflows/actions/runs/44501481804
+- Виправлення людиною, не агентом: людина прибрала перевизначення у Vercel і зробила Redeploy (09:58:44–09:59:46 UTC) — зміна лише в налаштуваннях Vercel, без коміту в репо; зелений smoke https://github.com/OleksandrMartynov/property-workflows/actions/runs/44501481804
 - Postmortem: https://github.com/OleksandrMartynov/property-workflows/blob/64077c669c3b1f8b043c6fa4cf9664bc2013a28e/docs/incidents/2026-11-19-staging-bad-supabase-url.md
 - Runbook: https://github.com/OleksandrMartynov/property-workflows/blob/64077c669c3b1f8b043c6fa4cf9664bc2013a28e/docs/runbook.md
 - Дія з postmortem → перевірка: https://github.com/OleksandrMartynov/property-workflows/pull/114 (посилання на postmortem в описі) — тести `tests/health-route.test.ts` і `tests/scripts/smoke.test.ts` червоніють на зламаному стані дрілу; прогін CI https://github.com/OleksandrMartynov/property-workflows/actions/runs/45183610320
-- Розбір PM: не надходило — запит розбору postmortem у https://github.com/OleksandrMartynov/property-workflows/pull/115 надіслано 2026-11-23; оновлю після відповіді
+- Розбір PM: відповідь PM 2026-11-28 — https://github.com/OleksandrMartynov/property-workflows/pull/115#issuecomment-7240355011. _Оновлено 2026-11-29; запит надіслано 2026-11-23._
 
 ### Ланцюг постачання (трек D)
 
@@ -87,8 +87,8 @@
 - Прогін: https://github.com/OleksandrMartynov/property-workflows/actions/runs/44506250509
 - Резервна копія: шифрування й строк зберігання: `gpg --symmetric` AES256 фразою `BACKUP_PASSPHRASE` (секрет середовища `production`), відкриті файли видаляються до завантаження; артефакт `supabase-backup` — лише `*.gpg`, 7 днів; журнал — лише розміри й кількості рядків. Дамп у відкритому вигляді — ніде
 - Резервна копія: тренування відновлення: https://github.com/OleksandrMartynov/property-workflows/actions/runs/44506250509 — одноразова база з міграцій, 9 таблиць `public`, 348 рядків, «у копії = відновлено» в кожній (знімок https://github.com/OleksandrMartynov/property-workflows/blob/64077c669c3b1f8b043c6fa4cf9664bc2013a28e/docs/ops/backup-restore-drill.png); `scope=all` (з `auth.*`) не відновився — https://github.com/OleksandrMartynov/property-workflows/actions/runs/44504097040, тому типово `public` (#118). Розділ — https://github.com/OleksandrMartynov/property-workflows/blob/64077c669c3b1f8b043c6fa4cf9664bc2013a28e/docs/runbook.md#8-резервна-копія-і-відновлення
-- Асистент чергового: чернетка розбору: —
-- Асистент чергового: межі, ліміти й вартість: —
+- Асистент чергового: чернетка розбору: не застосовно (у бонусі обрано варіант із резервною копією)
+- Асистент чергового: межі, ліміти й вартість: не застосовно (у бонусі обрано варіант із резервною копією)
 
 ### PM
 
